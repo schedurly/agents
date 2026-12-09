@@ -18,5 +18,10 @@
     "mcp",
     "schedurly"
   ],
-  "logo": "assets/logo.svg"
+  "logo": "assets/logo.svg",
+  "mcpServers": {
+    "schedurly": {
+      "url": "https://mcp.schedurly.com"
+    }
+  }
 }
