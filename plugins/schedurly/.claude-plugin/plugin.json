@@ -23,5 +23,6 @@
       "type": "http",
       "url": "https://mcp.schedurly.com"
     }
-  }
+  },
+  "privacyPolicyUrl": "https://schedurly.com/privacy"
 }
