@@ -8,7 +8,7 @@
     {
       "name": "schedurly",
       "source": "./plugins/schedurly",
-      "description": "Let your AI agent run your social media calendar. It writes a post for each network, schedules it once you approve, and reports how your channels performed. Connects to 20 networks through Schedurly's hosted MCP server.",
+      "description": "The social media scheduler built for AI agents. Your agent writes a native post for each network, schedules it with your approval and reads the results.",
       "category": "productivity",
       "homepage": "https://schedurly.com/agents"
     }
