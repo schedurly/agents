@@ -18,7 +18,7 @@
   "license": "MIT",
   "interface": {
     "displayName": "Schedurly",
-    "shortDescription": "The social media scheduler built for AI agents",
+    "shortDescription": "Social media scheduler for AI agents",
     "longDescription": "The social media scheduler built for AI agents. Your agent writes a native post for each network, schedules it with your approval and tracks how it performs.",
     "developerName": "Schedurly",
     "websiteURL": "https://schedurly.com"
