@@ -2,7 +2,14 @@
   "name": "schedurly",
   "version": "1.0.0",
   "description": "The social media scheduler built for AI agents. Your agent writes a native post for each network, schedules it with your approval and tracks how it performs.",
-  "keywords": ["social media", "post scheduling", "content calendar", "marketing", "mcp", "schedurly"],
+  "keywords": [
+    "social media",
+    "post scheduling",
+    "content calendar",
+    "marketing",
+    "mcp",
+    "schedurly"
+  ],
   "author": {
     "name": "Schedurly",
     "url": "https://schedurly.com"
@@ -11,8 +18,8 @@
   "license": "MIT",
   "interface": {
     "displayName": "Schedurly",
-    "shortDescription": "Social media scheduling for AI agents",
-    "longDescription": "The social media scheduler built for AI agents. Your agent writes a native post for each network, schedules it with your approval and tracks how it performs. Sign in once with OAuth; Kimi can read your connected channels, save drafts, schedule posts after you approve them, upload media and read channel analytics.",
+    "shortDescription": "The social media scheduler built for AI agents",
+    "longDescription": "The social media scheduler built for AI agents. Your agent writes a native post for each network, schedules it with your approval and tracks how it performs.",
     "developerName": "Schedurly",
     "websiteURL": "https://schedurly.com"
   },

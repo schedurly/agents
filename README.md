@@ -1,6 +1,8 @@
 # Schedurly
 
-Give your AI agent a social media calendar. With Schedurly connected, you can say "turn this article into posts for next week" and your agent writes a post for each network, shows you the plan, and schedules it once you approve. Later, ask how the posts did.
+The social media scheduler built for AI agents. Your agent writes a native post for each network, schedules it with your approval and tracks how it performs.
+
+For example, say "turn this article into posts for next week". Your agent shows you the plan, schedules the posts once you approve, and later tells you how they did.
 
 Schedurly runs as a hosted MCP server, so there is nothing to install or keep running:
 
