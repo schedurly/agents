@@ -1,4 +1,11 @@
-# Images and video
+---
+name: schedurly-media
+description: Reuse or upload images and video for Schedurly posts, and check that a file suits every network it is going to. Use when a post needs a photo or video, when choosing between files in the user's Schedurly library, or when uploading a new file through prepare_media_upload and complete_media_upload.
+---
+
+# Images and video in Schedurly
+
+Needs Schedurly's MCP server (`https://mcp.schedurly.com`). The `schedurly` skill covers setup, the tool list and the approval rules.
 
 A post uses one file from the user's Schedurly library, passed as `mediaId`.
 

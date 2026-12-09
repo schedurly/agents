@@ -187,7 +187,7 @@ The last four are required to schedule, and you must ask the user for each.
 | `publishingConsent` | Must be `true`, and only from the user |
 | `sendAsDraft` | `true` sends the video to the user's TikTok inbox to finish there |
 
-Branded content can't be private (`SELF_ONLY`). The full example is in [create-post.md](create-post.md#example-tiktok).
+Branded content can't be private (`SELF_ONLY`). The full example is in [examples.md](examples.md#tiktok).
 
 ### Instagram
 | Field | Rules |
