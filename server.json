@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.schedurly/schedurly",
+  "title": "Schedurly",
+  "description": "Plan, schedule and measure social media posts on 20 networks from your AI agent.",
+  "version": "1.0.0",
+  "websiteUrl": "https://schedurly.com/agents",
+  "repository": {
+    "url": "https://github.com/schedurly/agents",
+    "source": "github",
+    "subfolder": "plugins/schedurly"
+  },
+  "icons": [
+    {
+      "src": "https://schedurly.com/brand/icon-green.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.schedurly.com"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "schedurly",
+  "version": "1.0.0",
+  "description": "Let your AI agent run your social media calendar. It writes a post for each network, schedules it once you approve, and reports how your channels performed. Connects to 20 networks through Schedurly's hosted MCP server.",
+  "author": {
+    "name": "Schedurly",
+    "email": "contact@schedurly.com",
+    "url": "https://schedurly.com"
+  },
+  "homepage": "https://schedurly.com/agents",
+  "repository": "https://github.com/schedurly/agents",
+  "license": "MIT",
+  "keywords": [
+    "social media",
+    "post scheduling",
+    "content calendar",
+    "marketing",
+    "mcp",
+    "schedurly"
+  ],
+  "mcpServers": {
+    "schedurly": {
+      "type": "http",
+      "url": "https://mcp.schedurly.com"
+    }
+  }
+}
