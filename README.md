@@ -31,6 +31,10 @@ gemini extensions install https://github.com/schedurly/agents
 
 **Cursor, Codex, VS Code, GitHub Copilot, Devin, Grok, Kiro, Antigravity and other [Agent Plugins](https://agent-plugins.org) clients:** install the plugin in `plugins/schedurly`, or add the MCP URL above as a remote server.
 
+**Kiro:**
+
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=schedurly&config=%7B%22url%22%3A%20%22https%3A//mcp.schedurly.com%22%2C%20%22disabled%22%3A%20false%2C%20%22autoApprove%22%3A%20%5B%5D%7D)
+
 **Anything else that speaks MCP:** add `https://mcp.schedurly.com` as a streamable HTTP server.
 
 ## Networks
@@ -62,6 +66,6 @@ server.json                       Official MCP Registry entry
 
 ## More
 
-[Agent guides](https://schedurly.com/agents) · [API docs](https://schedurly.com/docs/api) · [n8n node](https://github.com/schedurly/n8n-nodes-schedurly) · contact@schedurly.com
+[Agent guides](https://schedurly.com/agents) · [API docs](https://schedurly.com/docs/api) · [n8n node](https://github.com/schedurly/n8n-nodes-schedurly) · [Privacy policy](https://schedurly.com/privacy) · Support: contact@schedurly.com
 
 MIT licensed.
