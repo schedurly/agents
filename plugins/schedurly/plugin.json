@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "schedurly",
   "version": "1.0.0",
-  "description": "The social media scheduler built for AI agents. Your agent writes a native post for each network, schedules it with your approval and reads the results.",
+  "description": "The social media scheduler built for AI agents. Your agent writes a native post for each network, schedules it with your approval and tracks how it performs.",
   "author": {
     "name": "Schedurly",
     "email": "contact@schedurly.com",
