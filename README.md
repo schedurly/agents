@@ -1,4 +1,4 @@
-# Schedurly agents
+# Schedurly
 
 Give your AI agent a social media calendar. With Schedurly connected, you can say "turn this article into posts for next week" and your agent writes a post for each network, shows you the plan, and schedules it once you approve. Later, ask how the posts did.
 
