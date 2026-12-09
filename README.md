@@ -37,6 +37,16 @@ gemini extensions install https://github.com/schedurly/agents
 
 Bluesky, DEV, Discord, Facebook, Ghost, Google Business Profile, Hashnode, Instagram, LinkedIn, Mastodon, Pinterest, Slack, Telegram, Threads, TikTok, Tumblr, Whop, WordPress, X and YouTube.
 
+## Skills only
+
+To add just the skills to any agent the skills CLI supports:
+
+```
+npx skills add schedurly/skills
+```
+
+Source: [schedurly/skills](https://github.com/schedurly/skills).
+
 ## What's here
 
 ```
@@ -45,7 +55,7 @@ plugins/schedurly/
   plugin.json                     Agent Plugins manifest
   mcp.json                        Agent Plugins MCP config
   .claude-plugin/plugin.json      Claude Code plugin manifest
-  skills/schedurly/SKILL.md       How the agent should use Schedurly
+  skills/                         The six Schedurly skills (also at schedurly/skills)
 gemini-extension.json, GEMINI.md  Gemini CLI extension
 server.json                       Official MCP Registry entry
 ```

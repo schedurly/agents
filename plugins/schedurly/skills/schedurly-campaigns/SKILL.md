@@ -1,8 +1,15 @@
-# Planning a week, a launch or a repurposing run
+---
+name: schedurly-campaigns
+description: Plan and schedule a series of social media posts with Schedurly - a week of content, a product launch or a repurposing run from one article or video. Use when someone wants a content calendar, a posting cadence, a launch sequence, or many posts scheduled at once.
+---
+
+# Campaigns and content calendars in Schedurly
+
+Needs Schedurly's MCP server (`https://mcp.schedurly.com`). The `schedurly` skill covers setup, the tool list and the approval rules.
 
 ## Before you write anything
 
-1. **Read what is already scheduled.** `list_posts` sorts by when a post was created, not when it goes out. Page through with `nextCursor`, keep the posts with status `readyToPublish`, and sort them by `scheduleDate` yourself. Avoid stacking two posts on the same channel within a few hours, and fill gaps rather than crowding busy days.
+1. **Read what's already scheduled.** `list_posts` sorts by when a post was created, not when it goes out. Page through with `nextCursor`, keep the posts with status `readyToPublish`, and sort them by `scheduleDate` yourself. Avoid stacking two posts on the same channel within a few hours, and fill gaps rather than crowding busy days.
 2. **Learn what has worked.** If `analyticsSupported` is true, call `get_channel_analytics` with range 30 for the main channels. Note which channels are growing and what they respond to. Base your advice only on numbers that were returned.
 3. **Confirm the basics with the user** if they haven't said:
    - their timezone
@@ -49,7 +56,7 @@ From one article or video, a week can look like:
 | Thu | LinkedIn: the story behind it, or a mistake |
 | Fri | X or Threads: a question to the audience; newsletter or community post with the link |
 
-Each post gets its own angle. See [writing.md](writing.md).
+Each post gets its own angle. The `social-writing` skill covers how to write each one.
 
 ## Scheduling many posts
 

@@ -2,17 +2,7 @@
 
 Errors come back as `{"error": {"code": "...", "message": "..."}}`. Messages are written for people, so pass them on in plain words along with what the user can do.
 
-## Retries and idempotency keys
-
-Schedurly remembers each `create_post` idempotency key together with its request body.
-
-| What happened | What to do |
-| --- | --- |
-| **Timeout, or no response** | Retry once with the same key and the same body. If the first request finished, you get its result and no duplicate is created |
-| **`request_in_progress` (409)** | The first attempt never finished cleanly. Don't retry with that key. Call `list_posts` and look for the post. If it isn't there, send it again with a **new** key |
-| **`server_error` (500)** | Same as `request_in_progress`. Check `list_posts`, then use a new key only if the post is missing |
-| **Validation error (400 and other 4xx)** | Repeating the same key returns the same error. After you fix the input, use a **new** key |
-| **`idempotency_conflict` (409)** | The key was already used with a different body. Use a new key |
+Retries and idempotency keys are covered in the `schedurly` skill.
 
 ## Errors and fixes
 
@@ -28,7 +18,7 @@ Schedurly remembers each `create_post` idempotency key together with its request
 | "Media not found. Upload it to your Schedurly library first." | Unknown `mediaId` | Call `list_media`, or upload the file |
 | "This media must be uploaded again before it can be used through the API" | An older library file isn't usable through the API | Upload it again |
 | "Post not found" | Unknown ID in `get_post` | Call `list_posts`. Note that `cancel_post` with an unknown ID returns `canceled: true`, not an error |
-| "This draft is unavailable or already scheduled" (409) | `draftId` points to a post that is no longer a draft, or doesn't exist | Call `get_post` or `list_posts` for its state. To change a scheduled post, see SKILL.md |
+| "This draft is unavailable or already scheduled" (409) | `draftId` points to a post that is no longer a draft, or doesn't exist | Call `get_post` or `list_posts` for its state. To change a scheduled post, cancel it and create the new version |
 | "Reconnect this account before scheduling" | The channel's `status` is `reconnect` | The user reconnects it at schedurly.com/app. You can still save a draft |
 | "…exceeds the platform character limit" / "…caption exceeds N characters after Auto-append…" | That network's text is too long, possibly after the user's saved auto-append | Shorten that network's version, and leave room for the auto-append |
 | "Select one youtube account per post…" (or tiktok, instagram, pinterest) | Two accounts on the same video network | Split into separate posts |

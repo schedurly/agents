@@ -1,6 +1,11 @@
+---
+name: social-writing
+description: Write social media posts that fit each network - LinkedIn, X, Threads, Bluesky, Mastodon, Facebook, Instagram, TikTok, YouTube, Pinterest, Google Business Profile, community channels and blogs - and turn one article, transcript or video into a set of native posts. Use when drafting, rewriting or adapting social copy, with or without a scheduler.
+---
+
 # Writing posts that fit each network
 
-Write for the person scrolling that network, in the user's voice. If they have past posts in Schedurly (`list_posts`) or share examples, match their tone, emoji use, hashtag habits and sign-offs. Ask before inventing facts, prices, dates, quotes or claims. Leave a clear placeholder like `[launch date]` and point it out instead.
+Write for the person scrolling that network, in the user's voice. If they share past posts or examples, match their tone, emoji use, hashtag habits and sign-offs. Ask before inventing facts, prices, dates, quotes or claims. Leave a clear placeholder like `[launch date]` and point it out instead.
 
 ## Universal rules
 
@@ -9,7 +14,7 @@ Write for the person scrolling that network, in the user's voice. If they have p
 - **Concrete beats clever.** Use real numbers, names, places and before/after.
 - **One clear next step.** That can be a link, a question or a reply prompt. Don't stack three calls to action.
 - **Short paragraphs.** On most networks, one to two sentences each with line breaks between.
-- **Links:** use the real URL the user gave you. Never shorten or invent one. Schedurly counts a link at its full length, which matters on X, Bluesky and Threads.
+- **Links:** use the real URL the user gave you. Never shorten or invent one. When a post is near its limit, count the link at its full length; some schedulers do.
 - **Accessibility:** use capitalized hashtag words (#SmallBusiness), keep emoji out of the middle of sentences, and describe what's in an image in the text when it matters.
 
 ## Network by network
@@ -56,14 +61,18 @@ When the user gives you an article, transcript, video or notes:
    | Google Business Profile | The local or offer angle |
 
 3. Rewrite each one from scratch in that network's style. Don't trim the same paragraph to different lengths.
-4. Spread them out. See [campaigns.md](campaigns.md).
+4. Spread them across the week rather than posting them all at once.
 
 ## Before showing the user
 
 Check each post against these questions:
 
-- Is it under the network's limit, with room for any auto-append?
+- Is it under the network's limit, with room for any signature or link the scheduler adds?
 - Does the first line work on its own?
 - Is every fact from the user, with nothing invented?
 - Do the links match what they gave you?
 - Is it in their voice, not generic marketing speak?
+
+## Scheduling them
+
+These posts work in any scheduler, or pasted by hand. With Schedurly connected to your agent, the `schedurly-posting` skill sends each network's version in one request and schedules it after the user approves: `npx skills add schedurly/skills`.
