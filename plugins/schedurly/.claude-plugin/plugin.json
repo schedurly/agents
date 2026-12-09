@@ -24,5 +24,8 @@
       "url": "https://mcp.schedurly.com"
     }
   },
-  "privacyPolicyUrl": "https://schedurly.com/privacy"
+  "privacyPolicyUrl": "https://schedurly.com/privacy",
+  "termsOfServiceUrl": "https://schedurly.com/terms",
+  "supportUrl": "https://schedurly.com/contact",
+  "documentationUrl": "https://schedurly.com/docs/api"
 }
