@@ -1,6 +1,6 @@
 ---
 name: schedurly-posting
-description: Save, schedule and check social media posts through Schedurly's create_post tool, with the right settings for each of its 20 networks. Use when writing the create_post request, giving each channel its own text, filling in required network settings (YouTube, TikTok, Pinterest, Slack, Google Business Profile, WordPress and others), or checking whether a scheduled post went out.
+description: Save, schedule and check social media posts through Schedurly's create_post tool, with the right settings for each network. Use when writing the create_post request, giving each channel its own text, filling in required network settings (YouTube, TikTok, Pinterest, Slack, Google Business Profile, WordPress and others), or checking whether a scheduled post went out.
 ---
 
 # Posting with Schedurly

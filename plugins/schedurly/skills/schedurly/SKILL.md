@@ -5,7 +5,7 @@ description: Connect an AI agent to Schedurly and use its MCP tools safely. Use 
 
 # Schedurly
 
-Schedurly is a social media scheduler for 20 networks. Its MCP server lets you read the user's connected channels, save and schedule posts once the user approves, upload media and read channel performance.
+Schedurly is the social media scheduler built for AI agents. Its MCP server lets you read the user's connected channels, save and schedule posts once the user approves, upload media and read channel performance.
 
 ## Setup
 
