@@ -5,7 +5,7 @@ description: Read social media performance from Schedurly and turn it into an ho
 
 # Channel performance in Schedurly
 
-Needs Schedurly's MCP server (`https://mcp.schedurly.com`) and the `analytics:read` permission. The `schedurly` skill covers setup.
+Needs Schedurly's MCP server, which this plugin connects and the `analytics:read` permission. The `schedurly` skill covers setup.
 
 ## Which channels report
 
@@ -42,7 +42,7 @@ Each network reports its own set of metrics. Report what exists and name what do
 | Error | What to do |
 | --- | --- |
 | "Analytics timed out. Try again." (504) | The network was slow. Try once more later |
-| "Could not load analytics…" (502) | The connection may need attention. The user checks or reconnects the channel at schedurly.com/app |
+| "Could not load analytics…" (502) | The connection may need attention. The user checks or reconnects the channel in the Schedurly app |
 | `insufficient_scope` (403) | This connection wasn't granted analytics. The user reconnects Schedurly in their AI client and approves it |
 
 ## Reading the numbers correctly

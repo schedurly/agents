@@ -5,7 +5,7 @@ description: Plan and schedule a series of social media posts with Schedurly - a
 
 # Campaigns and content calendars in Schedurly
 
-Needs Schedurly's MCP server (`https://mcp.schedurly.com`). The `schedurly` skill covers setup, the tool list and the approval rules.
+Needs Schedurly's MCP server, which this plugin connects. The `schedurly` skill covers setup, the tool list and the approval rules.
 
 ## Before you write anything
 

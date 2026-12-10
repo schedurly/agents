@@ -11,9 +11,9 @@ Schedurly is the social media scheduler built for AI agents. Its MCP server lets
 
 | Need | Details |
 | --- | --- |
-| MCP server | `https://mcp.schedurly.com` (streamable HTTP). Sign-in is OAuth: the first call opens a browser where the user approves access |
+| MCP server | Comes with this plugin. Sign-in is OAuth: the first call opens a browser where the user approves access |
 | Account | An active Schedurly plan and at least one connected channel |
-| Channels | Connected only in the app at https://schedurly.com/app. You cannot connect, disconnect or reconnect a channel for the user |
+| Channels | Connected only in the Schedurly app. You cannot connect, disconnect or reconnect a channel for the user |
 
 If a write tool returns `insufficient_scope`, this connection was granted read-only access. Call `get_account` to see what was granted. The user disconnects Schedurly in their AI client, connects again and approves posting, media and analytics access.
 
@@ -48,7 +48,7 @@ If one isn't available, follow this skill and ask the user before guessing a set
 ## The workflow
 
 1. **Find the channels.** Call `list_channels` at the start of every task; never reuse IDs from memory. Match what the user said ("my LinkedIn", "the company page") by `platform` and `name`.
-   - No match: tell the user that channel isn't connected and send them to schedurly.com/app. Never post to a different account instead.
+   - No match: tell the user that channel isn't connected and send them to the Schedurly app. Never post to a different account instead.
    - Several matches, such as two X accounts: ask which one.
    - `status` is `reconnect`: it can't be scheduled until the user reconnects it in the app. Drafts still work.
 2. **Read the channel options.** Call `get_channel_options` for every channel you will post to. It lists what that network needs, such as a Slack channel ID, a Pinterest board or TikTok consent.

@@ -62,7 +62,7 @@ Add `__content` to give that channel its own text.
 | --- | --- |
 | `post_type` | `post` (default) or `article` |
 | `who_can_reply_post` | `everyone` (default), `following`, `mentionedUsers`, `subscribers`, `verified` |
-| `community` | `https://x.com/i/communities/<id>` |
+| `community` | The community's link on X |
 | `made_with_ai` | Boolean |
 | `paid_partnership` | Boolean |
 
