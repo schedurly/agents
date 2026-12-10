@@ -1,0 +1,56 @@
+{
+  "name": "dsh-schedurly",
+  "version": "0.1.0",
+  "description": "The social media scheduler built for AI agents. Your agent writes, schedules and measures posts.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "schedurly",
+    "social media",
+    "post scheduling"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Schedurly",
+    "url": "https://schedurly.com"
+  },
+  "homepage": "https://github.com/schedurly/agents/tree/main/plugins/dsh-schedurly#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/schedurly/agents.git",
+    "directory": "plugins/dsh-schedurly"
+  },
+  "bugs": {
+    "url": "https://github.com/schedurly/agents/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "cordis.patch.yml",
+    "assets/icon-180.png",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.0-0 <1.0.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
