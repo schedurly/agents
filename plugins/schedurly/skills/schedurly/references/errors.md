@@ -12,14 +12,14 @@ Retries and idempotency keys are covered in the `schedurly` skill.
 | "Confirm publishing before scheduling this post" | `scheduleDate` was sent without `confirmPublish: true` | Get the user's approval, then set it |
 | "Schedule date must be in the future" | The time has passed, or the timezone is wrong | Recompute in the user's timezone |
 | `insufficient_scope` (403) | This connection lacks the permission, such as `posts:write`, `media:write` or `analytics:read` | Call `get_account` to see what was granted. Some clients start with read-only access. The user disconnects Schedurly in their AI client, connects again, and approves the missing permission |
-| `plan_required` (403) | No active Schedurly plan | The user needs a plan at schedurly.com |
+| `plan_required` (403) | No active Schedurly plan | The user needs a Schedurly plan |
 | "No valid connected accounts for the selected channels" | A channel ID isn't in this account or workspace | Call `list_channels` again and use current IDs |
 | "Channel not found" | Unknown channel in `get_channel_options` or analytics | Same as above |
 | "Media not found. Upload it to your Schedurly library first." | Unknown `mediaId` | Call `list_media`, or upload the file |
 | "This media must be uploaded again before it can be used through the API" | An older library file isn't usable through the API | Upload it again |
 | "Post not found" | Unknown ID in `get_post` | Call `list_posts`. Note that `cancel_post` with an unknown ID returns `canceled: true`, not an error |
 | "This draft is unavailable or already scheduled" (409) | `draftId` points to a post that is no longer a draft, or doesn't exist | Call `get_post` or `list_posts` for its state. To change a scheduled post, cancel it and create the new version |
-| "Reconnect this account before scheduling" | The channel's `status` is `reconnect` | The user reconnects it at schedurly.com/app. You can still save a draft |
+| "Reconnect this account before scheduling" | The channel's `status` is `reconnect` | The user reconnects it in the Schedurly app. You can still save a draft |
 | "…exceeds the platform character limit" / "…caption exceeds N characters after Auto-append…" | That network's text is too long, possibly after the user's saved auto-append | Shorten that network's version, and leave room for the auto-append |
 | "Select one youtube account per post…" (or tiktok, instagram, pinterest) | Two accounts on the same video network | Split into separate posts |
 | "Select a Pinterest board before saving this post." | `perPlatform.pinterest.boardId` is missing | Call `list_pinterest_boards` and ask which board |

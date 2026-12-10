@@ -5,7 +5,7 @@ description: Save, schedule and check social media posts through Schedurly's cre
 
 # Posting with Schedurly
 
-Needs Schedurly's MCP server (`https://mcp.schedurly.com`). The `schedurly` skill covers setup, the tool list and the approval rules; the essentials are repeated here.
+Needs Schedurly's MCP server, which this plugin connects. The `schedurly` skill covers setup, the tool list and the approval rules; the essentials are repeated here.
 
 **Before every scheduled post:** show the user the exact text per channel, the media, the channels by name, the date and time in their timezone and every setting you chose. Wait for a clear yes. Without one, save a draft.
 

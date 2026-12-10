@@ -4,7 +4,6 @@
   "description": "The social media scheduler built for AI agents. Your agent writes a native post for each network, schedules it with your approval and tracks how it performs.",
   "author": {
     "name": "Schedurly",
-    "email": "contact@schedurly.com",
     "url": "https://schedurly.com"
   },
   "homepage": "https://schedurly.com/agents",

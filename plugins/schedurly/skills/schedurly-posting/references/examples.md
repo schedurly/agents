@@ -19,12 +19,12 @@ The Slack channel ID `C0123ABCD` came from `get_channel_options`.
 {
   "idempotencyKey": "spring-launch-0001-linkedin-x-bsky",
   "post": {
-    "content": "Spring collection is live. 24 new pieces, all made in Portugal. Shop: https://example.com/spring",
+    "content": "Spring collection is live. 24 new pieces, all made in Portugal. Shop: [shop link]",
     "channelIds": ["aaa…", "bbb…", "ccc…", "ddd…"],
     "scheduleDate": "2026-03-18T09:00:00-04:00",
     "confirmPublish": true,
     "socialSettings": {
-      "aaa…": { "__content": "We spent eight months with three family workshops in Porto to make our spring collection.\n\nEvery one of the 24 pieces was cut and sewn there, and we visited each workshop twice to get the fit right.\n\nWhat we learned about working with small makers, and the full collection: https://example.com/spring" },
+      "aaa…": { "__content": "We spent eight months with three family workshops in Porto to make our spring collection.\n\nEvery one of the 24 pieces was cut and sewn there, and we visited each workshop twice to get the fit right.\n\nWhat we learned about working with small makers, and the full collection: [shop link]" },
       "ddd…": { "channel": "C0123ABCD", "__content": "Spring collection goes live at 9 AM. Social posts are scheduled; please share from your own accounts." }
     }
   }
@@ -44,7 +44,7 @@ X and Bluesky use `content`, which fits within 280 and 300 characters.
     "perPlatform": {
       "youtube": {
         "title": "Inside a Porto sewing workshop",
-        "description": "How our spring collection is made, start to finish.\n\n00:00 Arrival\n01:12 Cutting\n04:30 Sewing\n\nShop the collection: https://example.com/spring"
+        "description": "How our spring collection is made, start to finish.\n\n00:00 Arrival\n01:12 Cutting\n04:30 Sewing\n\nShop the collection: [shop link]"
       }
     }
   }

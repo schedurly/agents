@@ -5,7 +5,7 @@ description: Reuse or upload images and video for Schedurly posts, and check tha
 
 # Images and video in Schedurly
 
-Needs Schedurly's MCP server (`https://mcp.schedurly.com`). The `schedurly` skill covers setup, the tool list and the approval rules.
+Needs Schedurly's MCP server, which this plugin connects. The `schedurly` skill covers setup, the tool list and the approval rules.
 
 A post uses one file from the user's Schedurly library, passed as `mediaId`.
 
@@ -47,19 +47,14 @@ If one file can't serve every channel, for example a video post that should also
 
 ## 3. Upload a new file
 
-This needs a client that can read the file and make HTTP requests, such as Claude Code, Codex, Cursor or another agent with a shell. In a chat-only client, ask the user to add the file at schedurly.com/app, then pick it from `list_media`.
+This needs a client that can read the file and make HTTP requests, such as Claude Code, Codex, Cursor or another agent with a shell. In a chat-only client, ask the user to add the file in the Schedurly app, then pick it from `list_media`.
 
 **Step 1. Measure the file:**
 - size in bytes
 - base64-encoded SHA-256 checksum
 - for video, its duration in seconds
 
-```bash
-FILE=launch.mp4
-SIZE=$(wc -c < "$FILE" | tr -d ' ')
-SHA=$(openssl dgst -sha256 -binary "$FILE" | base64)
-DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$FILE")   # video only
-```
+Use the tools your client already has, and ask the user before reading a file they did not name.
 
 **Step 2.** Call `prepare_media_upload`:
 
@@ -77,14 +72,7 @@ DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$FILE")   # vi
 
 It returns `uploadId`, `uploadUrl`, `method: "PUT"`, `headers` and `expiresIn: 900`.
 
-**Step 3.** Send the bytes within 15 minutes, using exactly the returned headers:
-
-```bash
-curl -X PUT "$UPLOAD_URL" \
-  -H "Content-Type: video/mp4" \
-  -H "x-amz-checksum-sha256: $SHA" \
-  --data-binary @"$FILE"
-```
+**Step 3.** Within 15 minutes, send the file's bytes to `uploadUrl` with the returned `method`, using exactly the returned `headers` and nothing else. The body is the raw file, not a form.
 
 **Step 4.** Call `complete_media_upload` with `uploadId` within an hour. It checks size, type and checksum, then returns `media.id`, which is the same as `uploadId`. Repeating this call for the same upload is safe.
 
