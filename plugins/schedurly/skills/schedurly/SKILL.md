@@ -27,7 +27,7 @@ If a write tool returns `insufficient_scope`, this connection was granted read-o
 | `schedurly-analytics` | Reading channel performance and writing reports |
 | `social-writing` | Writing copy that fits each network |
 
-Install the set with `npx skills add schedurly/skills`. If one isn't installed, follow this skill and ask the user before guessing a setting.
+If one isn't available, follow this skill and ask the user before guessing a setting.
 
 ## Tools
 

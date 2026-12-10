@@ -75,4 +75,4 @@ Check each post against these questions:
 
 ## Scheduling them
 
-These posts work in any scheduler, or pasted by hand. With Schedurly connected to your agent, the `schedurly-posting` skill sends each network's version in one request and schedules it after the user approves: `npx skills add schedurly/skills`.
+These posts work in any scheduler, or pasted by hand. With Schedurly connected to your agent, the `schedurly-posting` skill sends each network's version in one request and schedules it after the user approves.
