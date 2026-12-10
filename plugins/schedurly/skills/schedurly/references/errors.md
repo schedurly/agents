@@ -22,7 +22,7 @@ Retries and idempotency keys are covered in the `schedurly` skill.
 | "Reconnect this account before scheduling" | The channel's `status` is `reconnect` | The user reconnects it in the Schedurly app. You can still save a draft |
 | "…exceeds the platform character limit" / "…caption exceeds N characters after Auto-append…" | That network's text is too long, possibly after the user's saved auto-append | Shorten that network's version, and leave room for the auto-append |
 | "Select one youtube account per post…" (or tiktok, instagram, pinterest) | Two accounts on the same video network | Split into separate posts |
-| "Select a Pinterest board before saving this post." | `perPlatform.pinterest.boardId` is missing | Call `list_pinterest_boards` and ask which board |
+| "Select a Pinterest board before saving this post." | `boardId` inside `perPlatform` → `pinterest` is missing | Call `list_pinterest_boards` and ask which board |
 | "Incomplete Instagram / Pinterest / TikTok account data" | Empty caption, or missing required fields | Add a caption in `perPlatform.<platform>.description` or `content`, plus the required fields |
 | "Add a video for YouTube, TikTok, Instagram or Pinterest…" / "Choose an HTTPS video file…" | Those networks need a video | Attach a video, or move those channels to another post |
 | "Choose YouTube privacy, audience, synthetic media disclosure, and paid promotion settings before scheduling." | YouTube choices are missing | Ask the user for all four |

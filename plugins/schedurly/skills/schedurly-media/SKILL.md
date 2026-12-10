@@ -59,7 +59,7 @@ Use the tools your client already has, and ask the user before reading a file th
 **Step 2.** Call `prepare_media_upload`:
 
 ```json
-{ "fileName": "launch.mp4", "fileType": "video/mp4", "fileSize": 48213760,
+{ "fileName": "spring launch video", "fileType": "video/mp4", "fileSize": 48213760,
   "checksum": "q1w2e3...=", "duration": 38.4, "width": 1080, "height": 1920 }
 ```
 
@@ -74,7 +74,7 @@ It returns `uploadId`, `uploadUrl`, `method: "PUT"`, `headers` and `expiresIn: 9
 
 **Step 3.** Within 15 minutes, send the file's bytes to `uploadUrl` with the returned `method`, using exactly the returned `headers` and nothing else. The body is the raw file, not a form.
 
-**Step 4.** Call `complete_media_upload` with `uploadId` within an hour. It checks size, type and checksum, then returns `media.id`, which is the same as `uploadId`. Repeating this call for the same upload is safe.
+**Step 4.** Call `complete_media_upload` with `uploadId` within an hour. It checks size, type and checksum, then returns the media's `id` (inside `media`), which is the same as `uploadId`. Repeating this call for the same upload is safe.
 
 If completion reports a mismatch, the file changed or the headers were wrong, so start again from `prepare_media_upload`. Upload preparations are limited to 10 per minute.
 
