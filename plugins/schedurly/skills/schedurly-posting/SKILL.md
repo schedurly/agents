@@ -45,7 +45,7 @@ Unknown top-level fields are rejected. The whole request is capped at 100,000 by
 
 | Network | Where its text goes |
 | --- | --- |
-| YouTube | `perPlatform.youtube.description`. `content` is **not** used |
+| YouTube | `description` inside `perPlatform` → `youtube`. `content` is **not** used |
 | TikTok, Instagram, Pinterest | `perPlatform.<platform>.description`, falling back to `content` |
 | Everything else | `socialSettings["<channel id>"].__content`, falling back to `content` |
 
