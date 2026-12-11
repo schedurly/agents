@@ -14,7 +14,7 @@
     "name": "Schedurly",
     "url": "https://schedurly.com"
   },
-  "homepage": "https://schedurly.com/agents",
+  "homepage": "https://schedurly.com",
   "license": "MIT",
   "interface": {
     "displayName": "Schedurly",
