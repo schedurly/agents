@@ -10,7 +10,7 @@
       "source": "./plugins/schedurly",
       "description": "The social media scheduler built for AI agents. Your agent writes a native post for each network, schedules it with your approval and tracks how it performs.",
       "category": "productivity",
-      "homepage": "https://schedurly.com/agents"
+      "homepage": "https://schedurly.com"
     }
   ]
 }
