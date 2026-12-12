@@ -835,7 +835,6 @@
                   },
                   "channelIds": {
                     "type": "array",
-                    "minItems": 1,
                     "maxItems": 30,
                     "items": {
                       "type": "string",
@@ -901,7 +900,7 @@
                       "type": "object",
                       "additionalProperties": true
                     },
-                    "description": "Other channel settings keyed by channel ID, as described by the channel options schema. A poll for X or LinkedIn goes in poll: {question, options, durationMinutes}."
+                    "description": "Other channel settings keyed by channel ID, as described by the channel options schema. Keys must be channels of this post. A poll for X or LinkedIn goes in poll: {question, options, durationMinutes}."
                   },
                   "channelContent": {
                     "type": "object",
@@ -909,7 +908,7 @@
                       "type": "string",
                       "maxLength": 10000
                     },
-                    "description": "Text for one channel instead of content, keyed by channel ID. Not for YouTube, TikTok, Instagram or Pinterest video channels; use perPlatform for those."
+                    "description": "Text for one channel instead of content, keyed by channel ID. Not accepted for YouTube, TikTok, Instagram or Pinterest channels: use perPlatform.<platform>.description for those."
                   },
                   "channelMediaIds": {
                     "type": "object",
@@ -918,7 +917,7 @@
                       "pattern": "^[a-f0-9]{24}$",
                       "description": "Image from the media library"
                     },
-                    "description": "An image for one channel instead of mediaId, keyed by channel ID. mediaId must be an image too."
+                    "description": "An image for one channel instead of mediaId, keyed by channel ID. mediaId must be an image too. The API sends images as uploaded; unlike the composer it does not resize them, so upload a copy sized for a network and use it here."
                   },
                   "followUps": {
                     "type": "object",
@@ -1000,7 +999,7 @@
                         }
                       }
                     },
-                    "description": "Scheduled reposts on X or LinkedIn, keyed by the post's channel ID. Leave out to apply the reposts saved in Settings > Publishing; set a channel to null to skip them."
+                    "description": "Scheduled reposts on X or LinkedIn, keyed by the post's channel ID. The reposts saved in Settings > Publishing apply to every channel you leave out; a rule given here replaces the saved one for its channel only, and null skips reposts for that channel."
                   },
                   "channelDelays": {
                     "type": "object",
@@ -1053,7 +1052,7 @@
                   },
                   "cover": {
                     "type": "object",
-                    "description": "Video cover. Needs a video as mediaId.",
+                    "description": "Video cover; needs a video as mediaId. imageId is an uploaded cover image, used by every platform that takes one. timestampMs is the moment TikTok and Instagram use when there is no cover image. Without imageId, YouTube, Pinterest and Reddit use the video thumbnail; videos uploaded through the API have none, so those need imageId.",
                     "properties": {
                       "imageId": {
                         "type": "string",
@@ -1073,7 +1072,7 @@
                     "required": [
                       "mode"
                     ],
-                    "description": "Tie the post to a Kick or Twitch stream. For whenLive and whenEnds, leave out scheduleDate and set confirmPublish: true.",
+                    "description": "Tie the post to a Kick or Twitch stream. atTime keeps scheduleDate and checks the post's own Kick or Twitch channel (the post must include one; channelId is not used). For whenLive and whenEnds, set channelId, leave out scheduleDate and set confirmPublish: true. A repeating post keeps its atTime rule on every repeat.",
                     "properties": {
                       "mode": {
                         "type": "string",
