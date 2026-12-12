@@ -29,20 +29,21 @@ Read the linked file when the task needs it.
 | Tool | Purpose | Changes data |
 | --- | --- | --- |
 | `get_account` | Plan name and the permissions this connection was granted | No |
-| `list_channels` | Connected channels: `id`, `platform`, `name`, `username`, `status`, `analyticsSupported` | No |
-| `get_channel_options` | Required settings for one channel, destination IDs for Slack, Discord and Hashnode, and creator limits for TikTok | No |
+| `list_channels` | Connected channels (`id`, `platform`, `name`, `label`, `username`, `status`, `analyticsSupported`) and channel groups (`id`, `name`, `channelIds`) | No |
+| `get_channel_options` | Required settings for one channel, what it supports under `features` (threads, first comments, reposts, polls, covers, image limits), destination IDs for Slack, Discord and Hashnode, and creator limits for TikTok | No |
 | `list_pinterest_boards` | Boards for a Pinterest channel: `{ boards: [{ value, label }] }`, where `value` is the `boardId` | No |
 | `list_posts` | Drafts, scheduled and finished posts, **newest created first** (not by date). `limit` 1–100 (default 25); page with `before` = `nextCursor` | No |
 | `get_post` | One post's status and, once published, each network's result and live URL. Accepts the post ID or a webhook's log ID | No |
 | `list_media` | Images and videos already in the library, newest first | No |
 | `prepare_media_upload` / `complete_media_upload` | Two-step upload of a new file | Yes |
-| `create_post` | Save a draft, update a draft, or schedule a post | Yes |
+| `create_post` | Save a draft, update a draft, or schedule a post, including X threads, first comments, reposts, repeats and stream-triggered posts | Yes |
+| `stop_repeating` | Stops a repeating post from creating more repeats. The current one still publishes | Yes |
 | `cancel_post` | **Permanently deletes** a draft or scheduled post, before publishing starts | Yes, cannot be undone |
 | `get_channel_analytics` | One channel's metrics for the last 7, 30 or 90 days | No |
 
 ## The workflow
 
-1. **Find the channels.** Call `list_channels` at the start of every task; never reuse IDs from memory. Match what the user said ("my LinkedIn", "the company page") by `platform` and `name`.
+1. **Find the channels.** Call `list_channels` at the start of every task; never reuse IDs from memory. Match what the user said ("my LinkedIn", "the company page") by `platform`, `label` (the name they gave it in Schedurly) and `name`. When they name a group ("post to the Clients group"), use its ID in `groupIds` and list its channels in your review message.
    - No match: tell the user that channel isn't connected and send them to schedurly.com/app. Never post to a different account instead.
    - Several matches, such as two X accounts: ask which one.
    - `status` is `reconnect`: it can't be scheduled until the user reconnects it in the app. Drafts still work.
@@ -52,6 +53,7 @@ Read the linked file when the task needs it.
 5. **Save a draft, or schedule with approval.**
    - **Draft:** call `create_post` without `scheduleDate`. Default to a draft whenever the user hasn't clearly asked for a time.
    - **Schedule:** first show the user, in one message, the exact text per channel, the media, the channels by name, the date and time in their timezone, and every setting you chose. Wait for a clear yes, then call `create_post` with `confirmPublish: true` and an ISO 8601 `scheduleDate` with an offset, such as `2026-12-14T09:00:00-05:00`.
+   - **Threads and first comments:** put the first post in `content` and the replies in `followUps`, keyed by channel ID. The `schedurly-posting` skill has the details.
    - **Change a scheduled post:** there is no edit or reschedule. Show the change, `cancel_post` the old one (which deletes it), then create the new version.
 6. **Confirm.** Report the post ID, its status (`draft` or `readyToPublish`) and the scheduled time. After the time passes, `get_post` shows each network's result and live URL.
 

@@ -36,7 +36,9 @@ Schedurly is a hosted MCP server. There is nothing to clone, build or run locall
 ## Using it
 
 - `create_post` saves a draft or schedules a post. Show the user the text, channels and time, and only schedule after they approve.
+- `create_post` also posts X threads and first comments (`followUps`), reposts, polls, repeating posts and Kick or Twitch stream-triggered posts. `get_channel_options` lists what each channel supports.
 - `cancel_post` cancels a scheduled post. Confirm with the user first.
+- `stop_repeating` stops a repeating post from creating more repeats.
 - Skills with detailed guidance are in `plugins/schedurly/skills/` in this repository.
 
 Support: contact@schedurly.com

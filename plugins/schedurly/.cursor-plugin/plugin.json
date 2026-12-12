@@ -1,7 +1,7 @@
 {
   "name": "schedurly",
   "displayName": "Schedurly",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "The social media scheduler built for AI agents. Your agent writes a native post for each network, schedules it with your approval and tracks how it performs.",
   "author": {
     "name": "Schedurly",
