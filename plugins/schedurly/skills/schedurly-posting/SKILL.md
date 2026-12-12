@@ -41,8 +41,8 @@ Needs Schedurly's MCP server (`https://mcp.schedurly.com`). The `schedurly` skil
 | `draftId` | Updates that draft, or schedules it when `scheduleDate` is present. Send the complete post, not only the changes. Drafts only |
 | `perPlatform` | Settings and text for YouTube, TikTok, Instagram and Pinterest, keyed by **platform name** |
 | `socialSettings` | Settings for every other network, keyed by **channel ID** |
-| `channelContent` | Text for one channel instead of `content`, keyed by channel ID. Not for YouTube, TikTok, Instagram or Pinterest |
-| `channelMediaIds` | A different image for one channel, keyed by channel ID. `mediaId` must be an image too |
+| `channelContent` | Text for one channel instead of `content`, keyed by channel ID. Rejected for YouTube, TikTok, Instagram and Pinterest: use `perPlatform.<platform>.description` |
+| `channelMediaIds` | A different image for one channel, keyed by channel ID. `mediaId` must be an image too. Images go out as uploaded (the API does not resize them like the app does), so upload a copy sized for a network that needs one |
 | `followUps`, `reposts`, `channelDelays`, `repeat`, `liveRule`, `cover`, `autoAppend` | See "Threads, reposts and timing" below |
 
 Unknown top-level fields are rejected. The whole request is capped at 100,000 bytes.
@@ -71,11 +71,11 @@ These work like the options in the Schedurly composer. `get_channel_options` →
 | Field | What it does |
 | --- | --- |
 | `followUps` | `[{ "text", "delayMinutes" }]`. On X, each entry is the next post in a thread (up to 10). On Instagram and LinkedIn, one entry is a first comment. `delayMinutes` (0–10080) waits after the post before it |
-| `reposts` | `{ "trigger": "delay", "delayMinutes": 1440, "accountIds": [...], "reply": "..." }`, or `"trigger": "likes"` with `likes` on X. `accountIds` are other connected accounts on the same network. Delays: 60, 180, 360, 720, 1440, 2880, 4320 or 10080 minutes. Reposts the user saved in Settings apply on their own: leave `reposts` out to keep them, or set a channel to `null` to skip them |
+| `reposts` | `{ "trigger": "delay", "delayMinutes": 1440, "accountIds": [...], "reply": "..." }`, or `"trigger": "likes"` with `likes` on X. `accountIds` are other connected accounts on the same network. Delays: 60, 180, 360, 720, 1440, 2880, 4320 or 10080 minutes. Reposts the user saved in Settings apply to every channel you leave out. A rule you give replaces the saved one for that channel only; `null` skips reposts for that channel |
 | `channelDelays` | Minutes (0–10080) after `scheduleDate` that a channel publishes |
 | `repeat` | `{ "interval": "weekly" \| "biweekly" \| "monthly", "count": 2, 4, 8, 12, 26, 52 or null, "timeZone": "America/New_York" }`. Needs `scheduleDate`. `count` includes the first post; `null` repeats until `stop_repeating` |
-| `liveRule` | Kick and Twitch. `{ "mode": "whenLive", "channelId": "<kick or twitch channel>" }` posts when the stream starts (add `offsetMinutes`, `repeatMinutes`, `everyStream`, `expiresInDays`); `"whenEnds"` posts when it ends. For both, leave out `scheduleDate` and set `confirmPublish: true` after approval. `"atTime"` keeps `scheduleDate` and sets `ifNotLive` to `post`, `skip` or `wait` (with `waitHours`) |
-| `cover` | Video cover: `{ "imageId": "<image from the library>" }`, or `{ "timestampMs": 4000 }` for the frame TikTok uses |
+| `liveRule` | Kick and Twitch. `{ "mode": "whenLive", "channelId": "<kick or twitch channel>" }` posts when the stream starts (add `offsetMinutes`, `repeatMinutes`, `everyStream`, `expiresInDays`); `"whenEnds"` posts when it ends. For both, leave out `scheduleDate` and set `confirmPublish: true` after approval. `"atTime"` keeps `scheduleDate` and sets `ifNotLive` to `post`, `skip` or `wait` (with `waitHours`); it checks the post's own Kick or Twitch channel, so include one in `channelIds` and leave out `channelId` |
+| `cover` | Video cover: `{ "imageId": "<image from the library>" }` for every platform that takes one, or `{ "timestampMs": 4000 }` for the frame TikTok and Instagram use. YouTube, Pinterest and Reddit need `imageId` for a video uploaded through the API |
 | `autoAppend` | `false` leaves the user's saved auto-append off this post |
 
 **X thread.** Write the first post in `content` (or `channelContent` for the X channel), and each later post as a `followUps` entry. Every post must fit 280 characters unless the user has Premium.

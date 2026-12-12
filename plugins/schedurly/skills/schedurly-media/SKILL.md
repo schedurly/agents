@@ -29,7 +29,7 @@ Page through results with `before` = `nextCursor`.
 
 | Constraint | Rule |
 | --- | --- |
-| Upload formats | MP4, MOV, JPEG, PNG, WebP |
+| Upload formats | MP4, MOV, JPEG, PNG, WebP, GIF |
 | Size | Video up to 500 MB and 600 seconds; images up to 20 MB |
 | Video only | YouTube, TikTok, Instagram and Pinterest |
 | MP4 when mixed | Most other networks treat only `.mp4` as video, so use MP4 whenever the post includes another network |
