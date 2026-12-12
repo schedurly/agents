@@ -20,9 +20,9 @@ Drafts skip most rules but still fail on:
 
 ## Two things that affect every network
 
-**Auto-append.** The user may have saved text in the app, such as a signature, link or hashtags. It is added after a blank line to their posts, sometimes only on certain channels, and you can't turn it off through the MCP server. Leave room for it. For YouTube, TikTok, Instagram and Pinterest, the caption is trimmed to the limit first and the append is added after, so an overflow causes an error. After saving, read `post.destinations` in the response to see the final text.
+**Auto-append.** The user may have saved text in the app, such as a signature, link or hashtags. It is added after a blank line to their posts, sometimes only on certain channels. Leave room for it, or set `autoAppend: false` on a post when the user asks to leave it off. For YouTube, TikTok, Instagram and Pinterest, the caption is trimmed to the limit first and the append is added after, so an overflow causes an error. After saving, read `post.destinations` in the response to see the final text.
 
-**Length.** Schedurly measures the raw text, so a link counts at its full length even where the network itself shortens links. Every post needs text or media. A post carries at most one media file (`mediaId`).
+**Length.** Schedurly measures the raw text, so a link counts at its full length even where the network itself shortens links. Every post needs text or media. A post carries at most one media file (`mediaId`), and `channelMediaIds` can give a channel a different image.
 
 ## Quick table
 
@@ -51,11 +51,11 @@ Drafts skip most rules but still fail on:
 
 **Video format.** Use MP4 when any channel in the post isn't YouTube, TikTok, Instagram or Pinterest. Several networks treat anything that isn't `.mp4` as an image. YouTube, TikTok, Instagram and Pinterest also accept MOV, WebM and M4V.
 
-**Request size.** The whole request to the MCP server is capped at 100,000 bytes. `content` is capped at 10,000 characters. Long articles in `__content` count toward the request cap and the network's own limit.
+**Request size.** The whole request to the MCP server is capped at 100,000 bytes. `content` is capped at 10,000 characters. Long articles in `channelContent` count toward the request cap and the network's own limit.
 
 ## Settings for other networks: `socialSettings["<channel id>"]`
 
-Add `__content` to give that channel its own text.
+Give a channel its own text with `channelContent["<channel id>"]` (the older `__content` here still works).
 
 ### X
 | Setting | Values |
@@ -73,8 +73,12 @@ Add `__content` to give that channel its own text.
 
 When you don't know whether the account has Premium, stay under 280 characters.
 
+**Threads:** first post in `content`, the rest in `followUps` (up to 10). **Polls:** `poll: { "options": [...], "durationMinutes": 1440 }`; the post text is the question. **Reposts** after a delay or a number of likes go in `reposts`.
+
 ### LinkedIn
 Personal profiles are `linkedin`; company pages are `linkedin-page`. Leave `post_as_images_carousel` off: a carousel needs two or more images, and an MCP post carries one file.
+
+One `followUps` entry posts a first comment (up to 1,250 characters). **Polls:** `poll: { "question", "options", "durationMinutes" }` with 1440, 4320, 10080 or 20160 minutes. **Reposts** after a delay go in `reposts`.
 
 ### Facebook
 | Setting | Values |
@@ -195,6 +199,8 @@ Branded content can't be private (`SELF_ONLY`). The full example is in [examples
 | `description` | The caption, up to 2,200 characters (trimmed if longer). Falls back to `content`; one of the two must have text |
 
 A video is required.
+
+One `followUps` entry, keyed by the Instagram channel ID, posts a first comment after the video. If `get_channel_options` shows `features.followUps: null`, the channel needs reconnecting with comment access first.
 
 ### Pinterest
 | Field | Rules |
